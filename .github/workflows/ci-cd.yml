@@ -13,16 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Скачать код репозитория
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Установить Go (с кэшированием зависимостей)
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version: '1.22'
           cache: true
 
-      - name: Загрузить зависимости модуля
-        run: go mod download
+      - name: Загрузить зависимости
+        run: go mod tidy
 
       - name: Запустить тесты
         run: go test ./... -v
@@ -35,7 +35,7 @@ jobs:
           GOOS=darwin  GOARCH=arm64 go build -ldflags="-s -w" -o out/temperature-darwin-arm64 .
 
       - name: Сохранить артефакт сборки
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: temperature-binaries
           path: out/
@@ -49,10 +49,10 @@ jobs:
       contents: write
     steps:
       - name: Скачать код репозитория
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Скачать артефакт сборки
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: temperature-binaries
           path: out/
